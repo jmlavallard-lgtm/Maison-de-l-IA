@@ -26,7 +26,11 @@ assets/img/           visuels optimisés (WebP + JPEG de secours), GIF, favicon
 
 Six questions notées de 0 à 3 (score sur 18) : Curieux (0 à 5), Explorateur (6 à 10), Praticien (11 à 14), Ambassadeur (15 à 18). Chaque niveau renvoie vers une étape du parcours.
 
-Pour recevoir les diagnostics par e-mail, renseigner `CONTACT_EMAIL` en haut de `assets/js/main.js`. Tant qu'elle est vide, le bouton copie le résultat dans le presse-papiers.
+Réglages dans l'objet `CONFIG`, en haut de `assets/js/main.js` :
+
+- `webhookUrl` : webhook Make qui reçoit le diagnostic quand le visiteur laisse son e-mail et coche la case de consentement. Champs envoyés : `type`, `name`, `email`, `profile`, `phone`, `need`, `diag_result`, `utm`, `optin`, `rgpd`, `page`.
+- `contactEmail` : adresse du bouton « Envoyer mon diagnostic » (repli par e-mail).
+- `bookingUrl` : lien de prise de rendez-vous ; le bouton reste masqué tant qu'il est vide.
 
 ## Voir le site en local
 
