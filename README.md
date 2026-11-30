@@ -26,7 +26,7 @@ assets/img/           visuels optimisés (WebP + JPEG de secours), GIF, favicon
 
 Six questions notées de 0 à 3 (score sur 18) : Curieux (0 à 5), Explorateur (6 à 10), Praticien (11 à 14), Ambassadeur (15 à 18). Chaque niveau renvoie vers une étape du parcours.
 
-Pour recevoir les diagnostics par e-mail, renseigner `CONTACT_EMAIL` en haut de `assets/js/main.js`. Tant qu'elle est vide, le bouton copie le résultat dans le presse-papiers.
+Les diagnostics sont envoyés par e-mail à l'adresse définie par `CONTACT_EMAIL` en haut de `assets/js/main.js` : le bouton ouvre la messagerie du visiteur avec le résultat prérempli. Si la constante est vide, le bouton copie le résultat dans le presse-papiers.
 
 ## Voir le site en local
 

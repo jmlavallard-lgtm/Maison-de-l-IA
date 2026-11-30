@@ -8,7 +8,7 @@
      Tant qu'elle est vide, le bouton copie le résultat au lieu
      d'ouvrir la messagerie.
      --------------------------------------------------------- */
-  const CONTACT_EMAIL = "";
+  const CONTACT_EMAIL = "jm.lavallard@gedu.demo.ordisys.fr";
 
   /* ---------- Menu mobile ---------- */
   const toggle = document.querySelector(".nav-toggle");
