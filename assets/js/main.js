@@ -4,11 +4,18 @@
 
   /* ---------------------------------------------------------
      Configuration
-     CONTACT_EMAIL : adresse qui reçoit les diagnostics.
-     Tant qu'elle est vide, le bouton copie le résultat au lieu
-     d'ouvrir la messagerie.
+     contactEmail : adresse du bouton « Envoyer mon diagnostic »
+                    (vide : le bouton copie le résultat).
+     webhookUrl   : webhook Make qui reçoit les diagnostics quand
+                    le visiteur laisse son e-mail et coche la case.
+     bookingUrl   : lien de prise de rendez-vous (vide : masqué).
      --------------------------------------------------------- */
-  const CONTACT_EMAIL = "jm.lavallard@gedu.demo.ordisys.fr";
+  const CONFIG = {
+    contactEmail: "jm.lavallard@gedu.demo.ordisys.fr",
+    webhookUrl: "https://hook.eu2.make.com/y1rnh727sn4ws1uq4bnm02m5lftft1ap",
+    bookingUrl: ""
+  };
+  const CONTACT_EMAIL = CONFIG.contactEmail;
 
   /* ---------- Menu mobile ---------- */
   const toggle = document.querySelector(".nav-toggle");
@@ -175,6 +182,26 @@
       ...QUESTIONS.map((q, i) => `${i + 1}. ${q.text}\n   → ${q.options[Number(form.elements[q.id].value)]}`)
     ].join("\n");
 
+    sendToWebhook({
+      type: "diagnostic",
+      name,
+      email: emailValue,
+      profile: form.elements.profil.value,
+      phone: form.elements.phone.value.trim(),
+      need: form.elements.need.value.trim(),
+      diag_result: `${level.name} · ${score}/${MAX} · étape conseillée : ${level.step}`,
+      utm: utmString(),
+      optin: consent.checked ? "oui" : "non",
+      rgpd: consent.checked ? "oui" : "non",
+      page: location.href.split("#")[0]
+    });
+
+    const booking = document.getElementById("result-booking");
+    if (booking) {
+      booking.hidden = !CONFIG.bookingUrl;
+      if (CONFIG.bookingUrl) booking.href = CONFIG.bookingUrl;
+    }
+
     if (CONTACT_EMAIL) {
       mailBtn.textContent = "Envoyer mon diagnostic";
       mailBtn.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Diagnostic IA · ${level.name}`)}&body=${encodeURIComponent(summary)}`;
@@ -191,6 +218,34 @@
     result.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   });
 
+  const status = document.getElementById("result-status");
+
+  function utmString() {
+    const params = new URLSearchParams(location.search);
+    return ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]
+      .filter((k) => params.get(k))
+      .map((k) => `${k}=${params.get(k)}`)
+      .join("&");
+  }
+
+  // Envoie le diagnostic à Make uniquement si le visiteur a laissé son e-mail et donné son accord.
+  async function sendToWebhook(data) {
+    status.hidden = true;
+    if (!CONFIG.webhookUrl || !data.email || data.rgpd !== "oui") return;
+    try {
+      const res = await fetch(CONFIG.webhookUrl, {
+        method: "POST",
+        body: new URLSearchParams(data), // envoi simple, sans pré-requête CORS
+        keepalive: true
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      status.textContent = "Merci, votre diagnostic nous a bien été transmis. Nous revenons vers vous rapidement.";
+    } catch {
+      status.textContent = "L'envoi automatique n'a pas abouti. Utilisez le bouton ci-dessous pour nous l'envoyer par e-mail.";
+    }
+    status.hidden = false;
+  }
+
   mailBtn.addEventListener("click", async (e) => {
     if (CONTACT_EMAIL) return;
     e.preventDefault();
@@ -206,6 +261,7 @@
     form.reset();
     form.querySelectorAll(".field-error").forEach((el) => { el.hidden = true; });
     result.hidden = true;
+    status.hidden = true;
     updateProgress();
     form.querySelector("input").focus();
   });

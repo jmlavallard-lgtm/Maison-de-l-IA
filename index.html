@@ -207,8 +207,16 @@
                 <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
                 <p class="field-error" data-error-for="email" hidden>Cette adresse e-mail ne semble pas valide.</p>
               </div>
+              <div class="field">
+                <label for="phone">Téléphone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+              </div>
+              <div class="field field-wide">
+                <label for="need">Votre besoin en quelques mots</label>
+                <textarea id="need" name="need" rows="3"></textarea>
+              </div>
             </div>
-            <label class="consent"><input type="checkbox" name="consent" id="consent"> J'accepte d'être recontacté au sujet de mon diagnostic. Mes réponses ne servent qu'à cela.</label>
+            <label class="consent"><input type="checkbox" name="consent" id="consent"> J'accepte que mes réponses et mes coordonnées soient transmises à Ordisys pour être recontacté au sujet de mon diagnostic. Elles ne servent qu'à cela.</label>
             <p class="field-error" data-error-for="consent" hidden>Cochez cette case pour être recontacté, ou laissez l'e-mail vide.</p>
           </fieldset>
 
@@ -224,8 +232,10 @@
           <div class="meter" aria-hidden="true"><span id="result-bar"></span></div>
           <p class="result-score" id="result-score"></p>
           <p id="result-text"></p>
+          <p class="result-status" id="result-status" role="status" hidden></p>
           <div class="result-actions">
             <a class="btn btn-accent" id="result-mail" href="#">Envoyer mon diagnostic</a>
+            <a class="btn btn-accent" id="result-booking" href="#" target="_blank" rel="noopener" hidden>Prendre rendez-vous</a>
             <button class="btn btn-ghost-dark" type="button" id="diag-reset">Recommencer</button>
           </div>
         </section>
